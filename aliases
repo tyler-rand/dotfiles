@@ -8,8 +8,8 @@ alias v="$VISUAL"
 # Bundler
 alias b="bundle"
 
-# Git-related but not gitconfig
-alias gcmp="g co main && g pull"
+# Checkout main (or master, if the remote has no main) and pull
+alias gcmp='g co "$(git rev-parse -q --verify refs/remotes/origin/main >/dev/null && echo main || echo master)" && g pull'
 
 # Rails
 alias migrate="rake db:migrate db:rollback && rake db:migrate db:test:prepare"
